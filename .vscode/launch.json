@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run MLIR Tool (mlir-cppdbg)",
+      "type": "mlir-cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/bin/my-mlir-tool",
+      "cwd": "${workspaceFolder}",
+      "args": []
+    }
+  ]
+}

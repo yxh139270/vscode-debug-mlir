@@ -1,0 +1,105 @@
+{
+  "name": "mlir-debug-adapter",
+  "displayName": "MLIR Debug Adapter",
+  "description": "Custom VSCode debugger for MLIR-based compiler projects.",
+  "version": "0.0.1",
+  "publisher": "xuehua",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onDebugInitialConfigurations",
+    "onDebugResolve:mlir-cppdbg",
+    "onCommand:mlirDebug.diagnose"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mlirDebug.diagnose",
+        "title": "MLIR Debug: Diagnose Adapter"
+      }
+    ],
+    "configuration": {
+      "title": "MLIR Debug",
+      "properties": {
+        "mlirDebug.maxChildren": {
+          "type": "number",
+          "default": 200,
+          "minimum": 1,
+          "description": "Max children rendered for one decoded node."
+        },
+        "mlirDebug.evalTimeoutMs": {
+          "type": "number",
+          "default": 80,
+          "minimum": 1,
+          "description": "Timeout for one decoder evaluation."
+        },
+        "mlirDebug.enableOperationDecoder": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable semantic decoding for mlir::Operation*."
+        },
+        "mlirDebug.enableAttributeDecoder": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable semantic decoding for mlir::Attribute."
+        }
+      }
+    },
+    "debuggers": [
+      {
+        "type": "mlir-cppdbg",
+        "label": "MLIR C++ Debug",
+        "languages": [
+          "cpp",
+          "c"
+        ],
+        "program": "./src/adapter/main.js",
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Executable path to debug."
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Working directory."
+              },
+              "args": {
+                "type": "array",
+                "description": "Program arguments."
+              },
+              "gdbPath": {
+                "type": "string",
+                "default": "gdb",
+                "description": "Path to gdb executable."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "MLIR C++ Debug",
+            "type": "mlir-cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/a.out",
+            "cwd": "${workspaceFolder}"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node -e \"console.log('No build step (plain JS project).')\"",
+    "test": "node --test"
+  }
+}
